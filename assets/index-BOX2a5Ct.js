@@ -1,0 +1,9 @@
+(function(){const n=document.createElement("link").relList;if(n&&n.supports&&n.supports("modulepreload"))return;for(const t of document.querySelectorAll('link[rel="modulepreload"]'))m(t);new MutationObserver(t=>{for(const e of t)if(e.type==="childList")for(const o of e.addedNodes)o.tagName==="LINK"&&o.rel==="modulepreload"&&m(o)}).observe(document,{childList:!0,subtree:!0});function s(t){const e={};return t.integrity&&(e.integrity=t.integrity),t.referrerPolicy&&(e.referrerPolicy=t.referrerPolicy),t.crossOrigin==="use-credentials"?e.credentials="include":t.crossOrigin==="anonymous"?e.credentials="omit":e.credentials="same-origin",e}function m(t){if(t.ep)return;t.ep=!0;const e=s(t);fetch(t.href,e)}})();const E="https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-C0032-001?Authorization=CWA-EDF67FED-8CBA-4574-8E99-5C1BD7B10DF8&format=JSON";document.getElementById("submitBtn").addEventListener("click",async()=>{const c=document.getElementById("location").value,n=document.getElementById("result");n.textContent="載入中...";try{const e=(await(await fetch(E)).json()).records.location.find(i=>i.locationName===c);if(!e){n.textContent="查無資料";return}let o=`地點：${c}
+
+`;const l=e.weatherElement[0].time.map((i,a)=>{const u=`${i.startTime} ～ ${i.endTime}`,d=e.weatherElement.find(r=>r.elementName==="Wx").time[a].parameter.parameterName,f=e.weatherElement.find(r=>r.elementName==="PoP").time[a].parameter.parameterName,p=e.weatherElement.find(r=>r.elementName==="MinT").time[a].parameter.parameterName,h=e.weatherElement.find(r=>r.elementName==="MaxT").time[a].parameter.parameterName,y=e.weatherElement.find(r=>r.elementName==="CI").time[a].parameter.parameterName;return`【${u}】
+天氣狀況：${d}
+溫度：${p}～${h}℃
+降雨機率：${f}%
+舒適度：${y}
+`});n.textContent=o+l.join(`
+`)}catch(s){console.error(s),n.textContent="資料獲取失敗，請稍後再試"}});
